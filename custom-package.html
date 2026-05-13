@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Package</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h1 class="logo">✈ TravelX</h1>
+
+        <ul class="nav-links">
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="packages.html">Packages</a></li>
+
+            <li><a href="about.html">About</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- CUSTOM PACKAGE FORM -->
+
+    <section class="custom-form-section">
+
+        <div class="custom-form-box">
+
+            <h1>Build Your Dream Trip</h1>
+
+            <p>
+                Select your preferences and get an estimated package price.
+            </p>
+
+            <form id="tripForm">
+
+                <!-- DESTINATION -->
+
+
+                    <select id="destination">
+
+    <option value="">Choose Destination</option>
+
+    <!-- INDIA -->
+
+    <option value="15000">Goa</option>
+
+    <option value="18000">Kerala</option>
+
+    <option value="25000">Kashmir</option>
+
+    <option value="22000">Manali</option>
+
+    <option value="20000">Jaipur</option>
+
+    <option value="17000">Munnar</option>
+
+    <option value="16000">Ooty</option>
+
+    <option value="19000">Andaman</option>
+
+    <option value="24000">Ladakh</option>
+
+    <option value="26000">Darjeeling</option>
+
+    <!-- ASIA -->
+
+    <option value="70000">Bali</option>
+
+    <option value="80000">Thailand</option>
+
+    <option value="90000">Maldives</option>
+
+    <option value="120000">Tokyo</option>
+
+    <option value="95000">Singapore</option>
+
+    <option value="85000">Malaysia</option>
+
+    <option value="140000">South Korea</option>
+
+    <option value="100000">Vietnam</option>
+
+    <option value="130000">Hong Kong</option>
+
+    <option value="125000">Dubai</option>
+
+    <!-- EUROPE -->
+
+    <option value="150000">Paris</option>
+
+    <option value="170000">Switzerland</option>
+
+    <option value="160000">London</option>
+
+    <option value="155000">Rome</option>
+
+    <option value="145000">Amsterdam</option>
+
+    <option value="180000">Norway</option>
+
+    <option value="165000">Greece</option>
+
+    <option value="175000">Iceland</option>
+
+    <option value="168000">Spain</option>
+
+    <option value="172000">Germany</option>
+
+    <!-- AMERICA -->
+
+    <option value="220000">New York</option>
+
+    <option value="240000">Los Angeles</option>
+
+    <option value="210000">Canada</option>
+
+    <option value="250000">Las Vegas</option>
+
+    <option value="230000">Miami</option>
+
+    <option value="260000">Hawaii</option>
+
+    <option value="225000">Chicago</option>
+
+    <option value="235000">San Francisco</option>
+
+    <!-- AFRICA -->
+
+    <option value="145000">South Africa</option>
+
+    <option value="150000">Egypt</option>
+
+    <option value="160000">Kenya Safari</option>
+
+    <option value="170000">Morocco</option>
+
+    <!-- OCEANIA -->
+
+    <option value="250000">Australia</option>
+
+    <option value="270000">New Zealand</option>
+
+    <option value="255000">Sydney</option>
+
+    <!-- ISLANDS -->
+
+    <option value="280000">Bora Bora</option>
+
+    <option value="300000">Fiji</option>
+
+    <option value="320000">Bahamas</option>
+
+    <option value="290000">Seychelles</option>
+
+    <option value="310000">Mauritius</option>
+
+    <!-- ADVENTURE -->
+
+    <option value="140000">Mount Everest Base Camp</option>
+
+    <option value="130000">Swiss Alps</option>
+
+    <option value="120000">Amazon Rainforest</option>
+
+    <option value="135000">Antarctica Cruise</option>
+
+    <option value="125000">Sahara Desert</option>
+
+</select>
+
+                <!-- DAYS -->
+
+                <input type="number"
+                id="days"
+                placeholder="Number of Days"
+                min="1">
+
+                <!-- TRANSPORT -->
+
+                <select id="transport">
+
+                    <option value="">Mode of Transport</option>
+
+                    <option value="15000">Economy Flight</option>
+
+                    <option value="35000">Business Flight</option>
+
+                    <option value="5000">Train</option>
+
+                </select>
+
+                <!-- HOTEL -->
+
+                <select id="hotel">
+
+                    <option value="">Hotel Type</option>
+
+                    <option value="10000">3 Star Hotel</option>
+
+                    <option value="25000">5 Star Hotel</option>
+
+                    <option value="50000">Luxury Resort</option>
+
+                </select>
+
+                <button type="button"
+                class="btn"
+                onclick="calculatePrice()">
+
+                    Calculate Price
+
+                </button>
+
+            </form>
+
+            <!-- RESULT -->
+
+            <div class="price-box">
+
+                <h2>Estimated Price</h2>
+
+                <h1 id="totalPrice">
+                    ₹0
+                </h1>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        function calculatePrice(){
+
+            let destination =
+            parseInt(document.getElementById("destination").value) || 0;
+
+            let days =
+            parseInt(document.getElementById("days").value) || 0;
+
+            let transport =
+            parseInt(document.getElementById("transport").value) || 0;
+
+            let hotel =
+            parseInt(document.getElementById("hotel").value) || 0;
+
+            let total =
+            destination +
+            transport +
+            (hotel * days);
+
+            document.getElementById("totalPrice").innerText =
+            "₹" + total.toLocaleString();
+        }
+
+    </script>
+
+</body>
+</html>
